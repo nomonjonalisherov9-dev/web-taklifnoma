@@ -53,34 +53,32 @@ export default function StorySlider() {
   return (
     <section
       id="story"
-      className="paper-grain relative bg-[#F1ECE2] py-24 text-[#132E27] sm:py-32"
+      className="cream-ambient relative py-24 text-[#132E27] sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Editorial Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#132E27]/12 pb-8 md:flex-row md:items-end">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-3.5">
-              <span className="h-px w-8 bg-[#C29D59]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C29D59]">
-                {t.story.eyebrow}
-              </span>
-            </div>
-            <h2 className="mt-4 font-serif text-4xl font-normal text-[#132E27] sm:text-5xl">
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#C29D59]/35 bg-[#FFFFFF]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#C29D59] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
+              {t.story.eyebrow}
+            </span>
+            <h2 className="mt-5 font-serif text-4xl font-normal text-[#132E27] sm:text-5xl">
               {t.story.title}
             </h2>
             <p className="mt-2 text-sm text-[#4E625B] sm:text-base">{t.story.subtitle}</p>
           </div>
 
-          {/* Prev / Next Arrows */}
-          <div className="flex items-center gap-2">
-            <span className="mr-2 font-serif text-base tracking-widest text-[#4E625B]">
+          {/* Circular Prev / Next Controls */}
+          <div className="flex items-center gap-2.5">
+            <span className="mr-2 font-serif text-lg tracking-widest text-[#4E625B]">
               {String(safeIdx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
             <button
               type="button"
               onClick={() => goTo(safeIdx - 1)}
               aria-label="Previous chapter"
-              className="flex h-10 w-10 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C29D59]/35 bg-[#FFFFFF] text-[#132E27] shadow-sm transition-all hover:border-[#C29D59] hover:bg-[#0D231D] hover:text-[#FAF7F2]"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.4} />
             </button>
@@ -88,15 +86,15 @@ export default function StorySlider() {
               type="button"
               onClick={() => goTo(safeIdx + 1)}
               aria-label="Next chapter"
-              className="flex h-10 w-10 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C29D59]/35 bg-[#FFFFFF] text-[#132E27] shadow-sm transition-all hover:border-[#C29D59] hover:bg-[#0D231D] hover:text-[#FAF7F2]"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.4} />
             </button>
           </div>
         </div>
 
-        {/* Clickable Editorial Chapter Index Rail */}
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+        {/* Soft Pill Chapter Selector */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stories.map((st, idx) => {
             const isCurrent = idx === safeIdx;
             return (
@@ -104,10 +102,10 @@ export default function StorySlider() {
                 key={st.id || idx}
                 type="button"
                 onClick={() => goTo(idx)}
-                className={`relative border-b-2 pb-3 pt-2 text-left transition-colors ${
+                className={`relative overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${
                   isCurrent
-                    ? 'border-[#C29D59] text-[#132E27]'
-                    : 'border-[#132E27]/12 text-[#4E625B]/75 hover:border-[#C29D59]/50 hover:text-[#132E27]'
+                    ? 'border-[#C29D59]/60 bg-[#0D231D] text-[#FAF7F2] shadow-lg'
+                    : 'border-[#C29D59]/20 bg-[#FFFFFF]/80 text-[#4E625B] hover:border-[#C29D59]/50 hover:bg-[#FFFFFF] hover:text-[#132E27]'
                 }`}
               >
                 <span className="block font-serif text-lg text-[#C29D59]">
@@ -122,7 +120,7 @@ export default function StorySlider() {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: STORY_AUTO_MS / 1000, ease: 'linear' }}
-                    className="absolute -bottom-[2px] left-0 h-[2px] w-full origin-left bg-[#0D231D]"
+                    className="absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[#C29D59]"
                   />
                 )}
               </button>
@@ -130,14 +128,14 @@ export default function StorySlider() {
           })}
         </div>
 
-        {/* Interactive Drag/Swipe Editorial Slide */}
+        {/* Luxury Rounded Editorial Spread */}
         <div
           data-cursor="drag"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="mt-8 select-none overflow-hidden border border-[#132E27]/10 bg-[#FFFFFF] shadow-sm"
+          className="luxury-card mt-8 select-none overflow-hidden rounded-3xl"
         >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -149,8 +147,8 @@ export default function StorySlider() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12"
             >
-              {/* Image Half with subtle cinematic zoom */}
-              <div className="aspect-[16/11] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[470px]">
+              {/* Image Half */}
+              <div className="aspect-[16/11] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[480px]">
                 <motion.div
                   initial={{ scale: 1.05 }}
                   animate={{ scale: 1 }}
@@ -172,7 +170,7 @@ export default function StorySlider() {
                     <span className="font-serif text-6xl font-light leading-none text-[#C29D59]/85 sm:text-7xl">
                       {currentStory.number || String(safeIdx + 1).padStart(2, '0')}
                     </span>
-                    <span className="border border-[#C29D59]/35 bg-[#FAF7F2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4E625B]">
+                    <span className="rounded-full border border-[#C29D59]/35 bg-[#FAF7F2] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4E625B]">
                       {localized(currentStory.date)}
                     </span>
                   </div>
@@ -181,14 +179,14 @@ export default function StorySlider() {
                     {localized(currentStory.title)}
                   </h3>
 
-                  <div className="my-5 h-px w-12 bg-[#C29D59]" />
+                  <div className="my-5 h-px w-14 bg-gradient-to-r from-[#C29D59] to-transparent" />
 
-                  <p className="text-[15px] leading-[1.85] text-[#4E625B] sm:text-base">
+                  <p className="text-[15px] leading-[1.9] text-[#4E625B] sm:text-base">
                     {localized(currentStory.text)}
                   </p>
                 </div>
 
-                <div className="mt-10 flex items-center justify-between border-t border-[#132E27]/10 pt-5 text-[11px] uppercase tracking-[0.22em] text-[#4E625B]/80">
+                <div className="mt-10 flex items-center justify-between border-t border-[#C29D59]/20 pt-5 text-[11px] uppercase tracking-[0.22em] text-[#4E625B]/80">
                   <span>
                     {t.story.chapter} {safeIdx + 1} / {count}
                   </span>

@@ -425,7 +425,7 @@ export default function AdminModal() {
                   : { opacity: 1, y: 0, scale: 1, x: 0 }
               }
               transition={{ duration: 0.35 }}
-              className="relative w-full max-w-sm border border-[#C29D59]/45 bg-[#FAF7F2] p-7 text-[#132E27] shadow-2xl sm:p-9"
+              className="relative w-full max-w-sm rounded-3xl border border-[#C29D59]/45 bg-[#FAF7F2] p-7 text-[#132E27] shadow-2xl sm:p-9"
             >
               <button
                 type="button"
@@ -477,7 +477,7 @@ export default function AdminModal() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-[#C29D59]/40 bg-[#FAF7F2] text-[#132E27] shadow-2xl"
+              className="flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-[#C29D59]/40 bg-[#FAF7F2] text-[#132E27] shadow-2xl"
             >
               {/* Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#132E27]/12 bg-[#0D231D] px-5 py-4 text-[#FAF7F2]">

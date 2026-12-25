@@ -93,57 +93,54 @@ export default function FooterRsvp() {
       value: 'yes',
       label: t.rsvp.options.yes,
       icon: Check,
-      activeBg: 'bg-[#2E7D5B]/25 border-[#2E7D5B] text-[#FAF7F2]',
-      iconColor: 'text-[#6ED2A4]',
+      activeBg: 'bg-[#2E7D5B]/28 border-[#2E7D5B] text-[#FAF7F2] shadow-lg',
+      iconColor: 'text-[#76E0B1]',
     },
     {
       value: 'no',
       label: t.rsvp.options.no,
       icon: X,
-      activeBg: 'bg-[#9E4F4F]/25 border-[#9E4F4F] text-[#FAF7F2]',
-      iconColor: 'text-[#E39A9A]',
+      activeBg: 'bg-[#9E4F4F]/28 border-[#9E4F4F] text-[#FAF7F2] shadow-lg',
+      iconColor: 'text-[#E8A0A0]',
     },
     {
       value: 'maybe',
       label: t.rsvp.options.maybe,
       icon: HelpCircle,
-      activeBg: 'bg-[#8A7752]/25 border-[#8A7752] text-[#FAF7F2]',
-      iconColor: 'text-[#E3C98D]',
+      activeBg: 'bg-[#8A7752]/28 border-[#8A7752] text-[#FAF7F2] shadow-lg',
+      iconColor: 'text-[#EBD196]',
     },
   ];
 
   return (
     <footer
       data-cursor-theme="dark"
-      className="relative bg-[#0D231D] text-[#FAF7F2]"
+      className="emerald-ambient relative text-[#FAF7F2]"
     >
       {/* Top Integrated RSVP Section */}
       <section id="rsvp" className="mx-auto max-w-5xl px-5 pb-20 pt-24 sm:px-8 sm:pt-32">
         <div className="text-center">
-          <div className="inline-flex items-center gap-3.5">
-            <span className="h-px w-8 bg-[#C29D59]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C29D59]">
-              {t.rsvp.eyebrow}
-            </span>
-            <span className="h-px w-8 bg-[#C29D59]" />
-          </div>
-          <h2 className="mt-4 font-serif text-4xl font-normal text-[#FAF7F2] sm:text-5xl lg:text-6xl">
+          <span className="inline-flex items-center gap-3 rounded-full border border-[#C29D59]/40 bg-[#133028]/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E3C685]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
+            {t.rsvp.eyebrow}
+          </span>
+          <h2 className="mt-5 font-serif text-4xl font-normal text-[#FAF7F2] sm:text-5xl lg:text-6xl">
             {t.rsvp.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#FAF7F2]/70 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#FAF7F2]/72 sm:text-base">
             {t.rsvp.subtitle}
           </p>
         </div>
 
-        <div className="mt-12 border border-[#C29D59]/30 bg-[#133028] p-6 shadow-2xl sm:p-10 lg:p-12">
+        <div className="luxury-card-dark mt-12 rounded-3xl p-6 sm:p-10 lg:p-12">
           {submittedData ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               className="py-6 text-center"
             >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C29D59] bg-[#C29D59]/15 text-[#C29D59]">
-                <Check className="h-6 w-6" strokeWidth={1.4} />
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C29D59] bg-[#C29D59]/15 text-[#E3C685] shadow-[0_0_30px_rgba(194,157,89,0.28)]">
+                <Check className="h-7 w-7" strokeWidth={1.4} />
               </div>
 
               <h3 className="mt-6 font-serif text-3xl text-[#FAF7F2] sm:text-4xl">
@@ -173,7 +170,7 @@ export default function FooterRsvp() {
                       });
                       showToast(t.schedule.calendarDownloaded, 'success');
                     }}
-                    className="btn-shimmer inline-flex items-center gap-2 border border-[#C29D59] bg-[#C29D59] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D231D] transition-colors hover:bg-[#D4B16E]"
+                    className="btn-gold btn-shimmer inline-flex items-center gap-2 rounded-full px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D231D]"
                   >
                     <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.4} />
                     <span>{t.schedule.addToCalendar}</span>
@@ -183,7 +180,7 @@ export default function FooterRsvp() {
                 <button
                   type="button"
                   onClick={() => setSubmittedData(null)}
-                  className="inline-flex items-center gap-2 border border-[#C29D59]/50 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4B16E] transition-colors hover:border-[#C29D59] hover:bg-[#C29D59] hover:text-[#0D231D]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#C29D59]/50 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E3C685] transition-colors hover:border-[#C29D59] hover:bg-[#C29D59] hover:text-[#0D231D]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.4} />
                   <span>{t.rsvp.changeResponse}</span>
@@ -194,7 +191,7 @@ export default function FooterRsvp() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* 1. Full Name */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C29D59]">
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E3C685]">
                   {t.rsvp.nameLabel} *
                 </label>
                 <input
@@ -204,13 +201,13 @@ export default function FooterRsvp() {
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder={t.rsvp.namePlaceholder}
                   maxLength={80}
-                  className="mt-2.5 w-full border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-4 py-3.5 text-base text-[#FAF7F2] placeholder:text-[#FAF7F2]/35 focus:border-[#C29D59] focus:outline-none"
+                  className="mt-2.5 w-full rounded-xl border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-4 py-3.5 text-base text-[#FAF7F2] placeholder:text-[#FAF7F2]/35 focus:border-[#C29D59] focus:outline-none"
                 />
               </div>
 
               {/* 2. 3 Large Response Card-Buttons */}
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C29D59]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E3C685]">
                   {t.rsvp.statusLabel} *
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -222,10 +219,10 @@ export default function FooterRsvp() {
                         key={opt.value}
                         type="button"
                         onClick={() => setStatus(opt.value)}
-                        className={`flex flex-col items-start justify-between gap-4 border p-5 text-left transition-all ${
+                        className={`flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 text-left transition-all ${
                           active
                             ? opt.activeBg
-                            : 'border-[#FAF7F2]/15 bg-[#0D231D]/45 text-[#FAF7F2]/80 hover:border-[#C29D59]/50'
+                            : 'border-[#FAF7F2]/15 bg-[#0D231D]/50 text-[#FAF7F2]/80 hover:border-[#C29D59]/50'
                         }`}
                       >
                         <Icon
@@ -243,15 +240,15 @@ export default function FooterRsvp() {
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
                 {status === 'yes' && (
                   <div className="sm:col-span-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C29D59]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E3C685]">
                       {t.rsvp.guestsLabel}
                     </p>
-                    <div className="mt-2.5 flex items-center justify-between border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-3 py-2">
+                    <div className="mt-2.5 flex items-center justify-between rounded-xl border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-3 py-2">
                       <button
                         type="button"
                         onClick={() => setGuestsCount((c) => Math.max(1, c - 1))}
                         aria-label="Decrease guests"
-                        className="flex h-9 w-9 items-center justify-center border border-[#FAF7F2]/15 text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF7F2]/20 text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#E3C685]"
                       >
                         <Minus className="h-4 w-4" strokeWidth={1.4} />
                       </button>
@@ -260,7 +257,7 @@ export default function FooterRsvp() {
                         type="button"
                         onClick={() => setGuestsCount((c) => Math.min(10, c + 1))}
                         aria-label="Increase guests"
-                        className="flex h-9 w-9 items-center justify-center border border-[#FAF7F2]/15 text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF7F2]/20 text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#E3C685]"
                       >
                         <Plus className="h-4 w-4" strokeWidth={1.4} />
                       </button>
@@ -269,7 +266,7 @@ export default function FooterRsvp() {
                 )}
 
                 <div className={status === 'yes' ? 'sm:col-span-7' : 'sm:col-span-12'}>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C29D59]">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E3C685]">
                     {status === 'yes' ? t.rsvp.noteLabelYes : t.rsvp.noteLabelOther}
                   </label>
                   <input
@@ -278,7 +275,7 @@ export default function FooterRsvp() {
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={t.rsvp.notePlaceholder}
                     maxLength={200}
-                    className="mt-2.5 w-full border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-4 py-3.5 text-sm text-[#FAF7F2] placeholder:text-[#FAF7F2]/35 focus:border-[#C29D59] focus:outline-none"
+                    className="mt-2.5 w-full rounded-xl border border-[#FAF7F2]/20 bg-[#0D231D]/75 px-4 py-3.5 text-sm text-[#FAF7F2] placeholder:text-[#FAF7F2]/35 focus:border-[#C29D59] focus:outline-none"
                   />
                 </div>
               </div>
@@ -287,7 +284,7 @@ export default function FooterRsvp() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-shimmer flex w-full items-center justify-center gap-2 bg-[#C29D59] py-4 text-xs font-semibold uppercase tracking-[0.26em] text-[#0D231D] transition-colors hover:bg-[#D4B16E] disabled:opacity-60"
+                className="btn-gold btn-shimmer flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.26em] text-[#0D231D] disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.4} />}
                 <span>{submitting ? t.rsvp.submitting : t.rsvp.submit}</span>
@@ -297,14 +294,17 @@ export default function FooterRsvp() {
         </div>
       </section>
 
-      {/* Monogram & Bottom Bar */}
+      {/* Monogram Crest & Bottom Bar */}
       <div className="border-t border-[#FAF7F2]/12">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
-          <p className="font-serif text-5xl italic tracking-wider text-[#C29D59] sm:text-6xl">
-            {monogram}
-          </p>
-          <p className="mt-3 text-xs uppercase tracking-[0.32em] text-[#FAF7F2]/75">
-            {coupleNames} · {footerDate}
+        <div className="mx-auto flex max-w-7xl flex-col items-center px-5 py-14 text-center sm:px-8">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#C29D59]/55 bg-[#133028]/70 shadow-[0_0_40px_rgba(194,157,89,0.2)]">
+            <span className="font-serif text-3xl italic tracking-wider text-[#E3C685]">
+              {monogram}
+            </span>
+          </div>
+          <p className="mt-5 font-serif text-2xl text-[#FAF7F2]">{coupleNames}</p>
+          <p className="mt-1.5 text-xs uppercase tracking-[0.32em] text-[#C29D59]">
+            {footerDate}
           </p>
         </div>
 
@@ -324,7 +324,7 @@ export default function FooterRsvp() {
                       onClick={() => setLang(code)}
                       className={`transition-colors ${
                         lang === code
-                          ? 'text-[#C29D59] font-semibold'
+                          ? 'font-semibold text-[#E3C685]'
                           : 'text-[#FAF7F2]/50 hover:text-[#FAF7F2]'
                       }`}
                     >
@@ -337,7 +337,7 @@ export default function FooterRsvp() {
               <span className="text-[#FAF7F2]/20">|</span>
               <a
                 href="#hero"
-                className="inline-flex items-center gap-1 text-[#FAF7F2]/65 transition-colors hover:text-[#C29D59]"
+                className="inline-flex items-center gap-1 text-[#FAF7F2]/65 transition-colors hover:text-[#E3C685]"
               >
                 <span>{t.rsvp.backToTop}</span>
                 <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.4} />
@@ -348,7 +348,7 @@ export default function FooterRsvp() {
               <button
                 type="button"
                 onClick={() => setAdminOpen(true)}
-                className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.16em] text-[#FAF7F2]/35 transition-colors hover:text-[#FAF7F2]/80"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] tracking-[0.16em] text-[#FAF7F2]/40 transition-colors hover:bg-[#FAF7F2]/10 hover:text-[#FAF7F2]/90"
               >
                 <Lock className="h-3 w-3" strokeWidth={1.4} />
                 <span>{t.rsvp.adminLink}</span>

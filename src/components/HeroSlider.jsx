@@ -49,12 +49,12 @@ export default function HeroSlider() {
           {slides[safeIndex] && (
             <motion.div
               key={slides[safeIndex].id || safeIndex}
-              initial={{ opacity: 0, scale: 1.07 }}
+              initial={{ opacity: 0, scale: 1.08 }}
               animate={{ opacity: 1, scale: 1.0 }}
               exit={{ opacity: 0 }}
               transition={{
-                opacity: { duration: 1.2, ease: 'easeInOut' },
-                scale: { duration: 6.2, ease: 'easeOut' },
+                opacity: { duration: 1.25, ease: 'easeInOut' },
+                scale: { duration: 6.4, ease: 'easeOut' },
               }}
               className="absolute inset-0"
             >
@@ -69,53 +69,57 @@ export default function HeroSlider() {
           )}
         </AnimatePresence>
 
-        {/* Deep emerald architectural gradient scrim for crisp legibility */}
+        {/* Soft luminous emerald vignette */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(13,35,29,0.68) 0%, rgba(13,35,29,0.44) 45%, rgba(13,35,29,0.82) 100%)',
+              'linear-gradient(180deg, rgba(13,35,29,0.62) 0%, rgba(13,35,29,0.34) 45%, rgba(13,35,29,0.82) 100%)',
           }}
         />
-        <div className="pointer-events-none absolute inset-4 border border-[#FAF7F2]/12 sm:inset-7" />
+        <div className="pointer-events-none absolute inset-4 rounded-3xl border border-[#FAF7F2]/14 sm:inset-7" />
       </div>
 
       {/* Top spacer for fixed navbar */}
       <div className="h-20" />
 
-      {/* Center Editorial Composition */}
+      {/* Center Couture Composition */}
       <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center px-6 py-12 text-center">
         {guestNameParam && (
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mb-5 inline-flex items-center gap-3 border border-[#C29D59]/45 bg-[#0D231D]/55 px-5 py-2 backdrop-blur-sm"
+            className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#C29D59]/55 bg-[#0D231D]/60 px-6 py-2 shadow-lg backdrop-blur-md"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
-            <span className="text-xs font-medium uppercase tracking-[0.26em] text-[#D4B16E]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#E3C685]" />
+            <span className="text-xs font-medium uppercase tracking-[0.26em] text-[#F3DDA8]">
               {t.hero.greetingPrefix} {guestNameParam}!
             </span>
           </motion.div>
         )}
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="text-[11px] font-medium uppercase tracking-[0.38em] text-[#FAF7F2]/80 sm:text-xs"
+          className="flex items-center gap-3.5"
         >
-          {t.hero.eyebrow}
-        </motion.p>
+          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C29D59]" />
+          <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-[#FAF7F2]/85 sm:text-xs">
+            {t.hero.eyebrow}
+          </p>
+          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C29D59]" />
+        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.16 }}
-          className="mt-5 font-serif text-5xl font-normal leading-[1.03] tracking-tight text-[#FAF7F2] sm:text-7xl lg:text-[5.75rem]"
+          className="mt-5 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-[#FAF7F2] drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)] sm:text-7xl lg:text-[6.25rem]"
         >
           <span>{siteData?.couple?.groom || 'Amirbek'}</span>
-          <span className="mx-3 font-serif italic font-light text-[#C29D59] sm:mx-5">&amp;</span>
+          <span className="mx-3 font-serif italic font-light text-[#E3C685] sm:mx-5">&amp;</span>
           <span>{siteData?.couple?.bride || 'Nilufar'}</span>
         </motion.h1>
 
@@ -123,13 +127,11 @@ export default function HeroSlider() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.28 }}
-          className="mt-7 flex items-center gap-4 text-xs font-medium uppercase tracking-[0.32em] text-[#FAF7F2]/90 sm:text-sm"
+          className="mt-7 inline-flex items-center gap-3 rounded-full border border-[#FAF7F2]/25 bg-[#0D231D]/45 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.3em] text-[#FAF7F2]/95 backdrop-blur-md sm:text-sm"
         >
-          <span className="hidden h-px w-10 bg-[#C29D59]/65 sm:inline-block" />
-          <span>
-            {formattedDate} — {city}
-          </span>
-          <span className="hidden h-px w-10 bg-[#C29D59]/65 sm:inline-block" />
+          <span>{formattedDate}</span>
+          <span className="h-1 w-1 rounded-full bg-[#C29D59]" />
+          <span>{city}</span>
         </motion.div>
 
         <motion.div
@@ -140,13 +142,13 @@ export default function HeroSlider() {
         >
           <a
             href="#rsvp"
-            className="btn-shimmer w-full border border-[#C29D59] bg-[#C29D59] px-8 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0D231D] transition-all duration-300 hover:bg-[#D4B16E] sm:w-auto"
+            className="btn-gold btn-shimmer w-full rounded-full px-9 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0D231D] transition-all duration-300 sm:w-auto"
           >
             {t.hero.ctaRsvp}
           </a>
           <a
             href="#schedule"
-            className="w-full border border-[#FAF7F2]/40 bg-[#0D231D]/35 px-8 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FAF7F2] backdrop-blur-sm transition-all duration-300 hover:border-[#C29D59] hover:text-[#D4B16E] sm:w-auto"
+            className="w-full rounded-full border border-[#FAF7F2]/45 bg-[#0D231D]/40 px-9 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FAF7F2] backdrop-blur-md transition-all duration-300 hover:border-[#E3C685] hover:bg-[#0D231D]/65 hover:text-[#F3DDA8] sm:w-auto"
           >
             {t.hero.ctaDetails}
           </a>
@@ -156,9 +158,9 @@ export default function HeroSlider() {
       {/* Bottom Slider Controls & Progress Bars */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-10">
         {/* Slide progress bars + active caption */}
-        <div className="flex flex-1 flex-col gap-2 max-w-sm">
+        <div className="flex max-w-sm flex-1 flex-col gap-2">
           {slides[safeIndex]?.caption && (
-            <p className="truncate font-serif text-sm italic tracking-wide text-[#FAF7F2]/75">
+            <p className="truncate font-serif text-sm italic tracking-wide text-[#FAF7F2]/80">
               {slides[safeIndex].caption}
             </p>
           )}
@@ -171,7 +173,7 @@ export default function HeroSlider() {
                 aria-label={`Slide ${idx + 1}`}
                 className="group relative h-6 flex-1 py-2.5 focus:outline-none"
               >
-                <span className="block h-[2px] w-full overflow-hidden bg-[#FAF7F2]/25">
+                <span className="block h-[2.5px] w-full overflow-hidden rounded-full bg-[#FAF7F2]/25">
                   {idx === safeIndex ? (
                     <motion.span
                       key={`${safeIndex}-${paused}`}
@@ -181,12 +183,14 @@ export default function HeroSlider() {
                         duration: paused ? 0.2 : SLIDE_DURATION / 1000,
                         ease: 'linear',
                       }}
-                      className="block h-full w-full origin-left bg-[#C29D59]"
+                      className="block h-full w-full origin-left rounded-full bg-[#E3C685]"
                     />
                   ) : (
                     <span
-                      className={`block h-full w-full transition-colors ${
-                        idx < safeIndex ? 'bg-[#C29D59]/65' : 'bg-transparent group-hover:bg-[#FAF7F2]/40'
+                      className={`block h-full w-full rounded-full transition-colors ${
+                        idx < safeIndex
+                          ? 'bg-[#C29D59]/75'
+                          : 'bg-transparent group-hover:bg-[#FAF7F2]/40'
                       }`}
                     />
                   )}
@@ -199,22 +203,22 @@ export default function HeroSlider() {
         {/* Scroll cue (desktop) */}
         <a
           href="#invitation"
-          className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-[#FAF7F2]/65 transition-colors hover:text-[#C29D59] md:inline-flex"
+          className="hidden items-center gap-2 rounded-full border border-[#FAF7F2]/20 bg-[#0D231D]/35 px-4 py-2 text-[10px] uppercase tracking-[0.28em] text-[#FAF7F2]/75 backdrop-blur-sm transition-colors hover:border-[#C29D59] hover:text-[#E3C685] md:inline-flex"
         >
           <span>{t.hero.scrollHint}</span>
           <ArrowDown className="h-3.5 w-3.5 animate-bounce" strokeWidth={1.4} />
         </a>
 
-        {/* Prev / Next / Pause controls */}
+        {/* Prev / Next / Pause circular glass controls */}
         <div className="flex items-center justify-between gap-2 sm:justify-end">
-          <span className="mr-2 font-serif text-sm tracking-widest text-[#FAF7F2]/75">
+          <span className="mr-2 font-serif text-sm tracking-widest text-[#FAF7F2]/80">
             {String(safeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
           </span>
           <button
             type="button"
             onClick={prevSlide}
             aria-label={t.hero.prev}
-            className="flex h-10 w-10 items-center justify-center border border-[#FAF7F2]/25 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-sm transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FAF7F2]/30 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-md transition-colors hover:border-[#C29D59] hover:text-[#E3C685]"
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={1.4} />
           </button>
@@ -222,7 +226,7 @@ export default function HeroSlider() {
             type="button"
             onClick={nextSlide}
             aria-label={t.hero.next}
-            className="flex h-10 w-10 items-center justify-center border border-[#FAF7F2]/25 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-sm transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FAF7F2]/30 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-md transition-colors hover:border-[#C29D59] hover:text-[#E3C685]"
           >
             <ChevronRight className="h-4 w-4" strokeWidth={1.4} />
           </button>
@@ -230,7 +234,7 @@ export default function HeroSlider() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? t.hero.play : t.hero.pause}
-            className="flex h-10 w-10 items-center justify-center border border-[#FAF7F2]/25 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-sm transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FAF7F2]/30 bg-[#0D231D]/45 text-[#FAF7F2] backdrop-blur-md transition-colors hover:border-[#C29D59] hover:text-[#E3C685]"
           >
             {paused ? (
               <Play className="h-3.5 w-3.5" strokeWidth={1.4} />

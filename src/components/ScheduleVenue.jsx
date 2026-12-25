@@ -38,31 +38,29 @@ export default function ScheduleVenue() {
     <section
       id="schedule"
       data-cursor-theme="dark"
-      className="relative bg-[#0D231D] py-24 text-[#FAF7F2] sm:py-32"
+      className="emerald-ambient relative py-24 text-[#FAF7F2] sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* PART A: 4-Stage Evening Program */}
         <div>
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#FAF7F2]/12 pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="flex items-center gap-3.5">
-                <span className="h-px w-8 bg-[#C29D59]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C29D59]">
-                  {t.schedule.eyebrow}
-                </span>
-              </div>
-              <h2 className="mt-4 font-serif text-4xl font-normal text-[#FAF7F2] sm:text-5xl">
+              <span className="inline-flex items-center gap-3 rounded-full border border-[#C29D59]/40 bg-[#133028]/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E3C685]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
+                {t.schedule.eyebrow}
+              </span>
+              <h2 className="mt-5 font-serif text-4xl font-normal text-[#FAF7F2] sm:text-5xl">
                 {t.schedule.title}
               </h2>
             </div>
-            <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#FAF7F2]/65">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/15 bg-[#133028]/70 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#FAF7F2]/80">
               <Clock className="h-4 w-4 text-[#C29D59]" strokeWidth={1.4} />
               {readableDate}
             </p>
           </div>
 
-          {/* Horizontal on Desktop, Vertical on Mobile */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#FAF7F2]/12">
+          {/* Luminous Glassmorphic Timeline Cards */}
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {scheduleItems.map((item, idx) => (
               <motion.div
                 key={item.id || idx}
@@ -70,21 +68,21 @@ export default function ScheduleVenue() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: idx * 0.08 }}
-                className="relative border border-[#FAF7F2]/12 bg-[#133028]/55 p-7 lg:border-0 lg:bg-transparent lg:px-7 lg:py-4"
+                className="luxury-card-dark group relative rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#C29D59]/55"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-serif text-4xl font-light text-[#C29D59]">
+                  <span className="font-serif text-4xl font-light text-[#E3C685]">
                     {item.time}
                   </span>
-                  <span className="text-[11px] tracking-[0.24em] text-[#FAF7F2]/40">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C29D59]/35 bg-[#0D231D]/60 text-[11px] tracking-widest text-[#C29D59]">
                     0{idx + 1}
                   </span>
                 </div>
-                <div className="my-5 h-px w-full bg-gradient-to-r from-[#C29D59]/60 to-transparent" />
+                <div className="my-5 h-px w-full bg-gradient-to-r from-[#C29D59]/65 to-transparent" />
                 <h3 className="font-serif text-2xl font-normal text-[#FAF7F2]">
                   {localized(item.title)}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#FAF7F2]/70">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#FAF7F2]/72">
                   {localized(item.description)}
                 </p>
               </motion.div>
@@ -93,15 +91,15 @@ export default function ScheduleVenue() {
         </div>
 
         {/* PART B: Venue & Interactive Dress Code (Strictly Equal Height Columns) */}
-        <div id="venue" className="mt-24 pt-6 sm:mt-28">
-          <div className="mb-10 flex items-center gap-3.5">
-            <span className="h-px w-8 bg-[#C29D59]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C29D59]">
+        <div id="venue" className="mt-24 pt-4 sm:mt-28">
+          <div className="mb-8">
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#C29D59]/40 bg-[#133028]/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E3C685]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
               {t.schedule.venueEyebrow}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch border border-[#C29D59]/25 bg-[#133028] lg:grid-cols-12">
+          <div className="luxury-card-dark grid grid-cols-1 items-stretch overflow-hidden rounded-3xl lg:grid-cols-12">
             {/* Left: Full-height Venue Image with zero empty space below */}
             <div className="relative h-full min-h-[400px] lg:col-span-6">
               <SmartImage
@@ -109,14 +107,17 @@ export default function ScheduleVenue() {
                 alt={siteData?.venue?.name || 'Grand Zarafshon Saroyi'}
                 className="h-full min-h-[400px] w-full"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D231D]/85 via-[#0D231D]/30 to-transparent p-6">
-                <p className="font-serif text-2xl text-[#FAF7F2]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D231D]/90 via-[#0D231D]/35 to-transparent p-7">
+                <span className="inline-block rounded-full border border-[#C29D59]/45 bg-[#0D231D]/65 px-3.5 py-1 text-[10px] uppercase tracking-[0.24em] text-[#E3C685] backdrop-blur-sm">
+                  {localized(siteData?.couple?.city) || 'Samarqand'}
+                </span>
+                <p className="mt-2 font-serif text-3xl text-[#FAF7F2]">
                   {siteData?.venue?.name}
                 </p>
               </div>
             </div>
 
-            {/* Right: Venue Info, Interactive Dress Code & Action Buttons */}
+            {/* Right: Venue Info, Interactive Dress Code & Pill Action Buttons */}
             <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
               <div>
                 <h3 className="font-serif text-3xl font-normal text-[#FAF7F2] sm:text-4xl">
@@ -148,12 +149,12 @@ export default function ScheduleVenue() {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C29D59]">
                       {t.schedule.dressCodeTitle}
                     </p>
-                    <span className="font-serif text-base italic text-[#FAF7F2]">
+                    <span className="rounded-full border border-[#C29D59]/35 bg-[#0D231D]/60 px-3.5 py-1 font-serif text-sm italic text-[#F3DDA8]">
                       {DRESS_CODE_PALETTE[selectedColor]?.names[lang] ||
                         DRESS_CODE_PALETTE[selectedColor]?.names.uz}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#FAF7F2]/65">
+                  <p className="mt-2 text-xs leading-relaxed text-[#FAF7F2]/68">
                     {t.schedule.dressCodeNote}
                   </p>
 
@@ -170,9 +171,9 @@ export default function ScheduleVenue() {
                           onClick={() => setSelectedColor(idx)}
                           aria-label={label}
                           title={label}
-                          className={`group relative flex h-11 w-11 items-center justify-center rounded-full border transition-transform duration-200 ${
+                          className={`relative flex h-12 w-12 items-center justify-center rounded-full border shadow-md transition-transform duration-200 ${
                             isActive
-                              ? 'scale-110 ring-2 ring-[#C29D59] ring-offset-2 ring-offset-[#133028]'
+                              ? 'scale-110 ring-2 ring-[#E3C685] ring-offset-2 ring-offset-[#133028]'
                               : 'hover:scale-105'
                           }`}
                           style={{
@@ -186,13 +187,13 @@ export default function ScheduleVenue() {
                 </div>
               </div>
 
-              {/* 3 Action Buttons */}
+              {/* 3 Pill Action Buttons */}
               <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <a
                   href={siteData?.venue?.googleMapsUrl || 'https://maps.google.com'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-[#FAF7F2]/25 px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#D4B16E]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FAF7F2]/25 bg-[#0D231D]/50 px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] transition-all hover:border-[#C29D59] hover:text-[#E3C685]"
                 >
                   <Navigation className="h-3.5 w-3.5" strokeWidth={1.4} />
                   <span>{t.schedule.googleMaps}</span>
@@ -202,7 +203,7 @@ export default function ScheduleVenue() {
                   href={siteData?.venue?.yandexMapsUrl || 'https://yandex.uz/maps'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-[#FAF7F2]/25 px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors hover:border-[#C29D59] hover:text-[#D4B16E]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FAF7F2]/25 bg-[#0D231D]/50 px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] transition-all hover:border-[#C29D59] hover:text-[#E3C685]"
                 >
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.4} />
                   <span>{t.schedule.yandexMaps}</span>
@@ -211,7 +212,7 @@ export default function ScheduleVenue() {
                 <button
                   type="button"
                   onClick={handleDownloadIcs}
-                  className="inline-flex items-center justify-center gap-2 border border-[#C29D59] bg-[#C29D59] px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0D231D] transition-colors hover:bg-[#D4B16E]"
+                  className="btn-gold btn-shimmer inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0D231D]"
                 >
                   <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.4} />
                   <span>{t.schedule.addToCalendar}</span>

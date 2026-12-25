@@ -69,33 +69,31 @@ export default function WishesSection() {
   const visibleWishes = wishes.slice(0, visibleCount);
 
   return (
-    <section id="wishes" className="paper-grain relative bg-[#F1ECE2] py-24 text-[#132E27] sm:py-32">
+    <section id="wishes" className="cream-ambient relative py-24 text-[#132E27] sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left: Compact Wish Submission Form */}
+          {/* Left: Luxury Rounded Wish Form */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <span className="h-px w-8 bg-[#C29D59]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C29D59]">
-                  {t.wishes.eyebrow}
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-3 rounded-full border border-[#C29D59]/35 bg-[#FFFFFF]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#C29D59] shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C29D59]" />
+                {t.wishes.eyebrow}
+              </span>
               {wishes.length > 0 && t.wishes.countLabel && (
-                <span className="border border-[#C29D59]/35 bg-[#FFFFFF]/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4E625B]">
+                <span className="rounded-full border border-[#C29D59]/30 bg-[#FFFFFF]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4E625B]">
                   {t.wishes.countLabel.replace('{n}', String(wishes.length))}
                 </span>
               )}
             </div>
 
-            <h2 className="mt-4 font-serif text-4xl font-normal text-[#132E27] sm:text-5xl">
+            <h2 className="mt-5 font-serif text-4xl font-normal text-[#132E27] sm:text-5xl">
               {t.wishes.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4E625B]">{t.wishes.subtitle}</p>
 
             <form
               onSubmit={handleSubmit}
-              className="mt-7 space-y-4 border border-[#132E27]/10 bg-[#FFFFFF] p-6 shadow-sm"
+              className="luxury-card mt-7 space-y-4 rounded-3xl p-6 sm:p-7"
             >
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E625B]">
@@ -107,7 +105,7 @@ export default function WishesSection() {
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder={t.wishes.namePlaceholder}
                   maxLength={60}
-                  className="mt-1.5 w-full border border-[#132E27]/15 bg-[#FAF7F2]/60 px-3.5 py-2.5 text-sm text-[#132E27] placeholder:text-[#4E625B]/55 focus:border-[#C29D59] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#132E27]/15 bg-[#FAF7F2]/70 px-4 py-3 text-sm text-[#132E27] placeholder:text-[#4E625B]/55 focus:border-[#C29D59] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
@@ -126,14 +124,13 @@ export default function WishesSection() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.wishes.messagePlaceholder}
                   maxLength={400}
-                  className="mt-1.5 w-full resize-none border border-[#132E27]/15 bg-[#FAF7F2]/60 px-3.5 py-2.5 text-sm text-[#132E27] placeholder:text-[#4E625B]/55 focus:border-[#C29D59] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-[#132E27]/15 bg-[#FAF7F2]/70 px-4 py-3 text-sm text-[#132E27] placeholder:text-[#4E625B]/55 focus:border-[#C29D59] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
-              {/* Quick Blessing Starter Chips */}
               {quickTemplates.length > 0 && (
                 <div>
-                  <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4E625B]/80">
+                  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4E625B]/80">
                     <Sparkles className="h-3 w-3 text-[#C29D59]" strokeWidth={1.4} />
                     <span>{t.wishes.quickLabel}</span>
                   </p>
@@ -143,9 +140,9 @@ export default function WishesSection() {
                         key={i}
                         type="button"
                         onClick={() => setMessage(tpl)}
-                        className="max-w-full truncate border border-[#132E27]/12 bg-[#FAF7F2] px-2.5 py-1 text-left text-[11px] text-[#4E625B] transition-colors hover:border-[#C29D59] hover:text-[#132E27]"
+                        className="max-w-full truncate rounded-full border border-[#C29D59]/30 bg-[#FAF7F2] px-3 py-1 text-left text-[11px] text-[#4E625B] transition-colors hover:border-[#C29D59] hover:text-[#132E27]"
                       >
-                        {tpl.slice(0, 34)}…
+                        {tpl.slice(0, 32)}…
                       </button>
                     ))}
                   </div>
@@ -155,12 +152,12 @@ export default function WishesSection() {
               <button
                 type="submit"
                 disabled={submitting || cooldown > 0}
-                className="btn-shimmer flex w-full items-center justify-center gap-2 bg-[#0D231D] py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF7F2] transition-colors hover:bg-[#133028] disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-[#0D231D] py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF7F2] shadow-md transition-colors hover:bg-[#133028] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.4} />
                 ) : (
-                  <Send className="h-3.5 w-3.5" strokeWidth={1.4} />
+                  <Send className="h-3.5 w-3.5 text-[#E3C685]" strokeWidth={1.4} />
                 )}
                 <span>
                   {submitting
@@ -173,10 +170,10 @@ export default function WishesSection() {
             </form>
           </div>
 
-          {/* Right: 3-Column Editorial Wish Cards (1 col on mobile) */}
+          {/* Right: 3-Column Rounded Luxury Wish Cards */}
           <div className="lg:col-span-8">
             {wishes.length === 0 ? (
-              <div className="border border-[#132E27]/10 bg-[#FFFFFF] p-12 text-center">
+              <div className="luxury-card rounded-3xl p-12 text-center">
                 <p className="font-serif text-2xl italic text-[#4E625B]">{t.wishes.empty}</p>
               </div>
             ) : (
@@ -189,7 +186,7 @@ export default function WishesSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.25) }}
-                      className="flex flex-col justify-between border border-[#132E27]/10 bg-[#FFFFFF] p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C29D59]/45 hover:shadow-md"
+                      className="luxury-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#C29D59]/55"
                     >
                       <div>
                         <span
@@ -198,12 +195,12 @@ export default function WishesSection() {
                         >
                           “
                         </span>
-                        <p className="-mt-2 text-sm leading-[1.8] text-[#132E27]/90">
+                        <p className="-mt-2 text-sm leading-[1.85] text-[#132E27]/90">
                           {wish.message}
                         </p>
                       </div>
 
-                      <div className="mt-6 flex items-baseline justify-between gap-2 border-t border-[#132E27]/10 pt-4">
+                      <div className="mt-6 flex items-baseline justify-between gap-2 border-t border-[#C29D59]/20 pt-4">
                         <span className="font-serif text-lg font-medium text-[#132E27]">
                           {wish.author_name}
                         </span>
@@ -220,7 +217,7 @@ export default function WishesSection() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((c) => c + 6)}
-                      className="border border-[#132E27]/20 bg-[#FFFFFF] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+                      className="rounded-full border border-[#C29D59]/40 bg-[#FFFFFF] px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#132E27] shadow-sm transition-all hover:border-[#C29D59] hover:bg-[#0D231D] hover:text-[#FAF7F2]"
                     >
                       {t.wishes.showMore} ({wishes.length - visibleCount})
                     </button>
