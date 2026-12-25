@@ -140,7 +140,7 @@ export default function HeroSlider() {
         >
           <a
             href="#rsvp"
-            className="w-full border border-[#C29D59] bg-[#C29D59] px-8 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0D231D] transition-all duration-300 hover:bg-[#D4B16E] sm:w-auto"
+            className="btn-shimmer w-full border border-[#C29D59] bg-[#C29D59] px-8 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0D231D] transition-all duration-300 hover:bg-[#D4B16E] sm:w-auto"
           >
             {t.hero.ctaRsvp}
           </a>
@@ -154,39 +154,46 @@ export default function HeroSlider() {
       </div>
 
       {/* Bottom Slider Controls & Progress Bars */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-10">
-        {/* Slide progress bars */}
-        <div className="flex flex-1 items-center gap-2.5 max-w-sm">
-          {slides.map((slide, idx) => (
-            <button
-              key={slide.id || idx}
-              type="button"
-              onClick={() => setIndex(idx)}
-              aria-label={`Slide ${idx + 1}`}
-              className="group relative h-6 flex-1 py-2.5 focus:outline-none"
-            >
-              <span className="block h-[2px] w-full overflow-hidden bg-[#FAF7F2]/25">
-                {idx === safeIndex ? (
-                  <motion.span
-                    key={`${safeIndex}-${paused}`}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: paused ? 0.5 : 1 }}
-                    transition={{
-                      duration: paused ? 0.2 : SLIDE_DURATION / 1000,
-                      ease: 'linear',
-                    }}
-                    className="block h-full w-full origin-left bg-[#C29D59]"
-                  />
-                ) : (
-                  <span
-                    className={`block h-full w-full transition-colors ${
-                      idx < safeIndex ? 'bg-[#C29D59]/65' : 'bg-transparent group-hover:bg-[#FAF7F2]/40'
-                    }`}
-                  />
-                )}
-              </span>
-            </button>
-          ))}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-10">
+        {/* Slide progress bars + active caption */}
+        <div className="flex flex-1 flex-col gap-2 max-w-sm">
+          {slides[safeIndex]?.caption && (
+            <p className="truncate font-serif text-sm italic tracking-wide text-[#FAF7F2]/75">
+              {slides[safeIndex].caption}
+            </p>
+          )}
+          <div className="flex items-center gap-2.5">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id || idx}
+                type="button"
+                onClick={() => setIndex(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className="group relative h-6 flex-1 py-2.5 focus:outline-none"
+              >
+                <span className="block h-[2px] w-full overflow-hidden bg-[#FAF7F2]/25">
+                  {idx === safeIndex ? (
+                    <motion.span
+                      key={`${safeIndex}-${paused}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: paused ? 0.5 : 1 }}
+                      transition={{
+                        duration: paused ? 0.2 : SLIDE_DURATION / 1000,
+                        ease: 'linear',
+                      }}
+                      className="block h-full w-full origin-left bg-[#C29D59]"
+                    />
+                  ) : (
+                    <span
+                      className={`block h-full w-full transition-colors ${
+                        idx < safeIndex ? 'bg-[#C29D59]/65' : 'bg-transparent group-hover:bg-[#FAF7F2]/40'
+                      }`}
+                    />
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Scroll cue (desktop) */}

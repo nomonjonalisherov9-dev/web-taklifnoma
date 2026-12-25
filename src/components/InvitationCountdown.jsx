@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { CalendarPlus, Share2 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
+import { downloadWeddingIcs } from '../utils/calendar';
 import SmartImage from './SmartImage';
 
 function OliveSprigSvg() {
@@ -64,9 +66,38 @@ function getTimeLeft(targetIso) {
 }
 
 export default function InvitationCountdown() {
-  const { t, localized, siteData, mediaBySection } = useWedding();
+  const { t, localized, siteData, mediaBySection, showToast } = useWedding();
   const eventIso = siteData?.couple?.eventDate || '2027-05-22T17:30:00+05:00';
   const [countdown, setCountdown] = useState(() => getTimeLeft(eventIso));
+
+  const handleSaveCalendar = () => {
+    downloadWeddingIcs({
+      title: `${siteData?.couple?.groom || 'Amirbek'} & ${siteData?.couple?.bride || 'Nilufar'} — ${t.brand}`,
+      description: localized(siteData?.invitation?.body),
+      location: `${siteData?.venue?.name || 'Grand Zarafshon Saroyi'}, ${localized(siteData?.venue?.address)}`,
+      startDateIso: eventIso,
+    });
+    showToast(t.schedule.calendarDownloaded, 'success');
+  };
+
+  const handleShareInvite = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = `${siteData?.couple?.groom || 'Amirbek'} & ${siteData?.couple?.bride || 'Nilufar'} — ${t.brand}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      } catch {
+        // fall back to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(t.admin.copied, 'success');
+    } catch {
+      showToast(shareUrl, 'info');
+    }
+  };
 
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -118,7 +149,7 @@ export default function InvitationCountdown() {
     <section
       id="invitation"
       ref={sectionRef}
-      className="relative bg-[#FAF7F2] py-24 text-[#132E27] sm:py-32"
+      className="paper-grain relative bg-[#FAF7F2] py-24 text-[#132E27] sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* 2-Column Vogue Editorial Spread */}
@@ -249,6 +280,26 @@ export default function InvitationCountdown() {
               ))}
             </div>
           )}
+
+          {/* Subtle Editorial Quick Actions */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleSaveCalendar}
+              className="inline-flex items-center gap-2 border border-[#132E27]/15 bg-[#FFFFFF] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            >
+              <CalendarPlus className="h-3.5 w-3.5 text-[#C29D59]" strokeWidth={1.4} />
+              <span>{t.schedule.addToCalendar}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleShareInvite}
+              className="inline-flex items-center gap-2 border border-[#132E27]/15 bg-[#FFFFFF] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            >
+              <Share2 className="h-3.5 w-3.5 text-[#C29D59]" strokeWidth={1.4} />
+              <span>{t.admin.copyLink}</span>
+            </button>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -119,6 +119,14 @@ export const translations = {
       minAgo: '{n} daqiqa oldin',
       hourAgo: '{n} soat oldin',
       dayAgo: '{n} kun oldin',
+      countLabel: '{n} ta tilak',
+      quickLabel: 'Tezkor namuna:',
+      quickTemplates: [
+        'Baxtingiz abadiy, uyingiz doimo mehr va baraka bilan to‘lsin!',
+        'Ikki qalbning visoli muborak bo‘lsin, qo‘sha qaringlar!',
+        'Yangi hayot ostonasida sizlarga cheksiz saodat va totuvlik tilaymiz!',
+      ],
+      showMore: 'Yana ko‘rish',
     },
     rsvp: {
       eyebrow: 'ISHTIROKNI TASDIQLASH',
@@ -336,6 +344,14 @@ export const translations = {
       minAgo: '{n} мин. назад',
       hourAgo: '{n} ч. назад',
       dayAgo: '{n} дн. назад',
+      countLabel: '{n} пожеланий',
+      quickLabel: 'Быстрые идеи:',
+      quickTemplates: [
+        'Пусть ваша семейная жизнь будет полна любви, тепла и гармонии!',
+        'Совет да любовь! Берегите друг друга долгие счастливые годы!',
+        'От всего сердца желаем вам светлого пути, уюта и благополучия!',
+      ],
+      showMore: 'Показать ещё',
     },
     rsvp: {
       eyebrow: 'ПОДТВЕРЖДЕНИЕ УЧАСТИЯ',
@@ -553,6 +569,14 @@ export const translations = {
       minAgo: '{n}m ago',
       hourAgo: '{n}h ago',
       dayAgo: '{n}d ago',
+      countLabel: '{n} wishes',
+      quickLabel: 'Quick ideas:',
+      quickTemplates: [
+        'Wishing you a lifetime of love, warmth, and endless joy together!',
+        'May your home always be filled with laughter, peace, and grace.',
+        'Congratulations on your beautiful new chapter — cheers to forever!',
+      ],
+      showMore: 'Show more',
     },
     rsvp: {
       eyebrow: 'RSVP',

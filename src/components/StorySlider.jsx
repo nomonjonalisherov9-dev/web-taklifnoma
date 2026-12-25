@@ -1,8 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 import SmartImage from './SmartImage';
+
+const STORY_AUTO_MS = 7000;
 
 export default function StorySlider() {
   const { t, localized, siteData, mediaBySection } = useWedding();
@@ -10,6 +12,7 @@ export default function StorySlider() {
   const storyPhotos = mediaBySection.story || [];
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [hovered, setHovered] = useState(false);
   const dragStartX = useRef(0);
 
   const count = stories.length;
@@ -23,6 +26,15 @@ export default function StorySlider() {
     setDirection(nextIdx >= active ? 1 : -1);
     setActive(normalized);
   };
+
+  useEffect(() => {
+    if (hovered || count <= 1) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActive((prev) => (prev + 1) % count);
+    }, STORY_AUTO_MS);
+    return () => clearInterval(timer);
+  }, [hovered, count]);
 
   const handlePointerDown = (e) => {
     dragStartX.current = e.clientX;
@@ -41,7 +53,7 @@ export default function StorySlider() {
   return (
     <section
       id="story"
-      className="relative bg-[#F1ECE2] py-24 text-[#132E27] sm:py-32"
+      className="paper-grain relative bg-[#F1ECE2] py-24 text-[#132E27] sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Editorial Header */}
@@ -59,42 +71,63 @@ export default function StorySlider() {
             <p className="mt-2 text-sm text-[#4E625B] sm:text-base">{t.story.subtitle}</p>
           </div>
 
-          {/* Chapter Navigation Tabs + Arrows */}
-          <div className="flex flex-wrap items-center gap-2">
-            {stories.map((st, idx) => (
+          {/* Prev / Next Arrows */}
+          <div className="flex items-center gap-2">
+            <span className="mr-2 font-serif text-base tracking-widest text-[#4E625B]">
+              {String(safeIdx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={() => goTo(safeIdx - 1)}
+              aria-label="Previous chapter"
+              className="flex h-10 w-10 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.4} />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(safeIdx + 1)}
+              aria-label="Next chapter"
+              className="flex h-10 w-10 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.4} />
+            </button>
+          </div>
+        </div>
+
+        {/* Clickable Editorial Chapter Index Rail */}
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+          {stories.map((st, idx) => {
+            const isCurrent = idx === safeIdx;
+            return (
               <button
                 key={st.id || idx}
                 type="button"
                 onClick={() => goTo(idx)}
-                className={`border px-3.5 py-2 text-xs font-medium tracking-[0.16em] transition-all ${
-                  idx === safeIdx
-                    ? 'border-[#0D231D] bg-[#0D231D] text-[#FAF7F2]'
-                    : 'border-[#132E27]/15 bg-[#FFFFFF]/70 text-[#4E625B] hover:border-[#C29D59] hover:text-[#132E27]'
+                className={`relative border-b-2 pb-3 pt-2 text-left transition-colors ${
+                  isCurrent
+                    ? 'border-[#C29D59] text-[#132E27]'
+                    : 'border-[#132E27]/12 text-[#4E625B]/75 hover:border-[#C29D59]/50 hover:text-[#132E27]'
                 }`}
               >
-                {st.number || String(idx + 1).padStart(2, '0')}
+                <span className="block font-serif text-lg text-[#C29D59]">
+                  {st.number || String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="mt-0.5 block truncate text-xs font-medium tracking-wide sm:text-sm">
+                  {localized(st.title)}
+                </span>
+                {isCurrent && !hovered && (
+                  <motion.span
+                    key={`prog-${safeIdx}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: STORY_AUTO_MS / 1000, ease: 'linear' }}
+                    className="absolute -bottom-[2px] left-0 h-[2px] w-full origin-left bg-[#0D231D]"
+                  />
+                )}
               </button>
-            ))}
-
-            <div className="ml-1 flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => goTo(safeIdx - 1)}
-                aria-label="Previous chapter"
-                className="flex h-9 w-9 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
-              >
-                <ChevronLeft className="h-4 w-4" strokeWidth={1.4} />
-              </button>
-              <button
-                type="button"
-                onClick={() => goTo(safeIdx + 1)}
-                aria-label="Next chapter"
-                className="flex h-9 w-9 items-center justify-center border border-[#132E27]/20 bg-[#FFFFFF] text-[#132E27] transition-colors hover:border-[#C29D59] hover:text-[#C29D59]"
-              >
-                <ChevronRight className="h-4 w-4" strokeWidth={1.4} />
-              </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
         {/* Interactive Drag/Swipe Editorial Slide */}
@@ -102,7 +135,9 @@ export default function StorySlider() {
           data-cursor="drag"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
-          className="mt-10 select-none overflow-hidden border border-[#132E27]/10 bg-[#FFFFFF] shadow-sm"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="mt-8 select-none overflow-hidden border border-[#132E27]/10 bg-[#FFFFFF] shadow-sm"
         >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -114,13 +149,20 @@ export default function StorySlider() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12"
             >
-              {/* Image Half */}
-              <div className="aspect-[16/11] w-full lg:col-span-7 lg:aspect-auto lg:min-h-[460px]">
-                <SmartImage
-                  src={currentPhoto?.image_url}
-                  alt={localized(currentStory.title)}
+              {/* Image Half with subtle cinematic zoom */}
+              <div className="aspect-[16/11] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[470px]">
+                <motion.div
+                  initial={{ scale: 1.05 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.1, ease: 'easeOut' }}
                   className="h-full w-full"
-                />
+                >
+                  <SmartImage
+                    src={currentPhoto?.image_url}
+                    alt={localized(currentStory.title)}
+                    className="h-full w-full"
+                  />
+                </motion.div>
               </div>
 
               {/* Editorial Text Half */}

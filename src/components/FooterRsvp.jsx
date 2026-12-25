@@ -10,16 +10,19 @@ import {
   ArrowUp,
   Loader2,
   RotateCcw,
+  CalendarPlus,
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 import { db } from '../lib/db';
 import { launchChampagneConfetti } from '../utils/confetti';
+import { downloadWeddingIcs } from '../utils/calendar';
 
 export default function FooterRsvp() {
   const {
     lang,
     setLang,
     t,
+    localized,
     siteData,
     guestNameParam,
     setAdminOpen,
@@ -155,14 +158,37 @@ export default function FooterRsvp() {
                   : t.rsvp.thankYouMaybe}
               </p>
 
-              <button
-                type="button"
-                onClick={() => setSubmittedData(null)}
-                className="mt-8 inline-flex items-center gap-2 border border-[#C29D59]/50 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4B16E] transition-colors hover:border-[#C29D59] hover:bg-[#C29D59] hover:text-[#0D231D]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.4} />
-                <span>{t.rsvp.changeResponse}</span>
-              </button>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                {submittedData.status === 'yes' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      downloadWeddingIcs({
+                        title: `${coupleNames} — ${t.brand}`,
+                        description: localized(siteData?.invitation?.body),
+                        location: `${siteData?.venue?.name || 'Grand Zarafshon Saroyi'}, ${localized(
+                          siteData?.venue?.address
+                        )}`,
+                        startDateIso: siteData?.couple?.eventDate || '2027-05-22T17:30:00+05:00',
+                      });
+                      showToast(t.schedule.calendarDownloaded, 'success');
+                    }}
+                    className="btn-shimmer inline-flex items-center gap-2 border border-[#C29D59] bg-[#C29D59] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D231D] transition-colors hover:bg-[#D4B16E]"
+                  >
+                    <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.4} />
+                    <span>{t.schedule.addToCalendar}</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSubmittedData(null)}
+                  className="inline-flex items-center gap-2 border border-[#C29D59]/50 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4B16E] transition-colors hover:border-[#C29D59] hover:bg-[#C29D59] hover:text-[#0D231D]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.4} />
+                  <span>{t.rsvp.changeResponse}</span>
+                </button>
+              </div>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -261,7 +287,7 @@ export default function FooterRsvp() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 bg-[#C29D59] py-4 text-xs font-semibold uppercase tracking-[0.26em] text-[#0D231D] transition-colors hover:bg-[#D4B16E] disabled:opacity-60"
+                className="btn-shimmer flex w-full items-center justify-center gap-2 bg-[#C29D59] py-4 text-xs font-semibold uppercase tracking-[0.26em] text-[#0D231D] transition-colors hover:bg-[#D4B16E] disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.4} />}
                 <span>{submitting ? t.rsvp.submitting : t.rsvp.submit}</span>

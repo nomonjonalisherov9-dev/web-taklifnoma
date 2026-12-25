@@ -22,7 +22,12 @@ export default function GallerySlider() {
 
   const [autoplay, setAutoplay] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [zoomed, setZoomed] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
+
+  useEffect(() => {
+    setZoomed(false);
+  }, [lightboxIdx]);
 
   // Drag-to-scroll state (refs to avoid re-renders)
   const dragState = useRef({ down: false, startX: 0, scrollLeft: 0, moved: false });
@@ -134,7 +139,7 @@ export default function GallerySlider() {
   const guestUploadEnabled = siteData?.settings?.guestUpload !== false;
 
   return (
-    <section id="gallery" className="relative bg-[#FAF7F2] py-24 text-[#132E27] sm:py-32">
+    <section id="gallery" className="paper-grain relative bg-[#FAF7F2] py-24 text-[#132E27] sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header Row */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#132E27]/12 pb-8 md:flex-row md:items-end">
@@ -288,11 +293,14 @@ export default function GallerySlider() {
               <motion.img
                 key={photos[lightboxIdx].id || lightboxIdx}
                 initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
+                animate={{ opacity: 1, scale: zoomed ? 1.45 : 1 }}
                 transition={{ duration: 0.3 }}
+                onClick={() => setZoomed((z) => !z)}
                 src={photos[lightboxIdx].image_url}
                 alt={photos[lightboxIdx].caption || ''}
-                className="max-h-[72vh] max-w-[85vw] border border-[#C29D59]/30 object-contain shadow-2xl"
+                className={`max-h-[64vh] max-w-[85vw] border border-[#C29D59]/30 object-contain shadow-2xl transition-transform ${
+                  zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                }`}
               />
 
               <button
@@ -305,15 +313,40 @@ export default function GallerySlider() {
               </button>
             </div>
 
-            <div className="text-center">
-              {photos[lightboxIdx].caption && (
-                <p className="font-serif text-2xl text-[#FAF7F2]">
-                  {photos[lightboxIdx].caption}
+            <div className="space-y-4 text-center">
+              <div>
+                {photos[lightboxIdx].caption && (
+                  <p className="font-serif text-xl text-[#FAF7F2] sm:text-2xl">
+                    {photos[lightboxIdx].caption}
+                  </p>
+                )}
+                <p className="mt-1 text-xs uppercase tracking-[0.22em] text-[#C29D59]">
+                  {photos[lightboxIdx].author_name || t.gallery.noAuthor}
                 </p>
-              )}
-              <p className="mt-1 text-xs uppercase tracking-[0.22em] text-[#C29D59]">
-                {photos[lightboxIdx].author_name || t.gallery.noAuthor}
-              </p>
+              </div>
+
+              {/* Lightbox Thumbnail Strip */}
+              <div className="no-scrollbar mx-auto flex max-w-2xl items-center justify-center gap-2 overflow-x-auto pb-1">
+                {photos.map((thumb, tIdx) => (
+                  <button
+                    key={thumb.id || tIdx}
+                    type="button"
+                    onClick={() => setLightboxIdx(tIdx)}
+                    aria-label={`Photo ${tIdx + 1}`}
+                    className={`h-11 w-14 shrink-0 overflow-hidden border transition-all ${
+                      tIdx === lightboxIdx
+                        ? 'border-[#C29D59] opacity-100 ring-1 ring-[#C29D59]'
+                        : 'border-[#FAF7F2]/20 opacity-45 hover:opacity-80'
+                    }`}
+                  >
+                    <img
+                      src={thumb.image_url}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
